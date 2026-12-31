@@ -1,0 +1,22 @@
+# Clay saved audiences — Gemini remote MCP 2.0 (local draft)
+
+Status: PROVISIONAL, NOT DEPLOYABLE. Tool names, schemas, scopes, error envelopes, write effects and Gemini presentation are unverified. Do not execute mutations from this draft. Derived from clay-run/agent-plugins audiences/SKILL.md, filters.md and frontend-ast-filters.md at fe9cf1c; more dependencies remain unaudited.
+
+## When to use
+Use for a request to inspect, create, clone, update or archive a dynamic saved audience of existing workspace people or companies. For an ad hoc answer, use the workspace-records workflow instead. For net-new prospect discovery, use the search workflow. Ask whether the user wants a dynamic segment or a one-time answer when ambiguous; do not substitute a fixed list for a dynamic filter.
+
+## Discovery and plan
+Discover the connected Gemini MCP tools and their actual schemas first. Verify workspace, entity type, permissions and resource identity. Inspect the existing audience and its complete filter before proposing a change. Discover the relevant fields, types and categorical values; do not infer IDs from names or guess values. Keep user scope, timing, exclusions and intended population explicit. Do not treat a missing capability, denial or error as an empty result.
+Map each step to a verified tool: [inspect audience], [inspect fields and values], [preview supported query/filter], [create], [replace filter] and [archive]. These are placeholders, not tool names. Do not call a write until live behavior, permissions and the user's requested operation are verified. If a tool requires approval, surface it; do not retry around the gate.
+
+## Preserve the filter
+A saved audience is a dynamic predicate. Preserve each condition and relationship, entity type, date meaning, timezone, rolling versus calendar window, and inclusive/exclusive boundaries. Inspect the full AST on clones; never drop unsupported clauses silently. An empty AND can match everything. Do not equate separate existential conditions with conditions on the same related event. A negative comparison inside a collection does not mean no matching element exists.
+For AST-backed People/Companies segments, source frontend support is narrower than backend search. Check each field and operator against the current UI and workspace. Generic aggregation, arbitrary same-event collection filters, nested collections, inner OR and arbitrary paths are not established as supported by the pinned reference. Predefined signal controls and topic intent are narrow exceptions; do not generalize them. Text that looks like a date is not automatically a date field.
+If the exact intent cannot be represented, try an equivalent supported form. Otherwise explain precisely what would broaden or exclude records and ask before changing the criterion. If no acceptable equivalent exists, stop or offer an ad hoc answer without changing the segment. Do not silently turn a dynamic audience into a fixed cohort.
+
+## Preview, approval and verification
+Preview the intended filter and impact in a safe workspace. A successful backend count or visible UI chip does not prove frontend parity: verify every condition survives round-trip, the editor supports its exact shape, and the UI's displayed population/count matches the expected fixture. An unsupported filter may be ignored by the UI. Record partial or unavailable validation honestly.
+Once capability, side effects and UI parity are validated, show the audience identity and complete proposed change, including before/after filters, scope, estimated impact and uncertainties. Follow the user's authorization and any tool approval gate. Update is described in the pinned source as replacing the whole filter; archive is soft-delete. Never assume these semantics are unchanged in live MCP. Re-read the result and verify behavior; stop on denial, mismatch or uncertain execution rather than blindly retrying a non-idempotent write.
+
+## Release blockers
+Complete source dependency audit, live Gemini discovery and schema mapping; verify permissions, errors, retries and side effects; run approved fixtures for frontend round-trip and exact cohort parity. Validate create/update/archive semantics and recovery in a safe workspace. No production mutation or deployment until these checks and the local plan are reviewed.

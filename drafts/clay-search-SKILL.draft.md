@@ -1,0 +1,38 @@
+---
+name: clay-search
+description: Finds net-new people or companies in Clay from user-supplied criteria and pages results. Use a separate workspace-records workflow for records already in the workspace; do not create or modify records.
+---
+
+# Clay net-new search — Gemini MCP 2.0 draft
+DRAFT ONLY — not deployable. Replace each bracketed operation with a verified live 2.0 tool name and schema; verify whether search creation is read-only or mutating before use. Never infer tool names from the CLI or substitute legacy Gemini names. No local CLI, shell or mutative session bootstrap.
+
+## 1. Inputs and boundary
+Identify people versus companies, the requested criteria and desired count. Preserve all explicit inclusions, exclusions and relationships. Ask for clarification if entity, target or a required criterion is ambiguous. Do not invent domains, LinkedIn slugs, roles, locations or filters. For existing workspace records, use the workspace-records skill instead. Large unbounded searches should be narrowed or approved before execution.
+
+## 2. Prepare
+Verify that the Clay remote MCP 2.0 connector is available and the relevant operations and schemas are discovered. If access, scope or operation is absent, report the blocker; do not fall back to a CLI or change a workspace. Build criteria using the verified search contract. Keep a person's title and seniority in the same current experience as the employer when requested; do not add seniority unless requested. For uncertain company identifiers ask or use the supported name filter rather than guessing.
+Keep the user's criteria unchanged across pages. Confirm the query expresses all requested conditions before calling. Use the verified advanced-search reference for complex filters; if unsupported, explain the limitation rather than dropping it. Check any exposed quota/cost information without making a write.
+
+## 3. Execute and page
+Use [VERIFIED_2_0_SEARCH_CREATE_TOOL] with its validated query schema, if its side effects and annotation are acceptable for this request. The reviewed source describes creation as returning a search ID, not records; this must be confirmed against the live 2.0 contract. If creation is mutative, obtain explicit confirmation before calling and do not use it as hidden read bootstrap.
+Use [VERIFIED_2_0_SEARCH_RUN_TOOL] with the returned identifier and supported page size. The source describes data, hasMore and optional periodQuota; confirm exact 2.0 response fields first. Fetch only enough pages to satisfy the request; if no count is specified, return one page. On “show more,” advance only when hasMore is true. The source describes a forward-only iterator, not a replayable cursor: verify this behavior before relying on it. A change in criteria requires a new search retaining all unchanged criteria, not filtering a prior page.
+Check quota before each page where available. If a planned pull would leave fewer than 15% of a reported limit, ask before continuing or offer a smaller pull; do not fabricate quota data. Honor the service's supplied display message and upgrade URL unchanged when applicable. Never construct a billing URL.
+
+## 4. Result and failure
+Summarize returned records and criteria, distinguish no matches from an error, and say whether more results exist. Preserve identifiers and links returned by the service without guessing. If access is denied, a schema changes, a request fails or quota is exhausted, stop and describe the blocker and any incomplete results; do not claim completion. Do not retry a potentially mutative operation blindly. Do not create lists, enrich, export or enroll people without a separate request and confirmation appropriate to the action.
+
+## Before this draft can ship
+Resolve exact operation names, schemas, readOnlyHint and side effects from live 2.0 and implementation; validate search DSL and pagination against the test workspace; verify quota rules. Test single page, show-more, changed criteria, unsupported filter, empty result, quota threshold, denied scope and duplicate/retry behavior. Source: agent-plugins@fe9cf1c clay/skills/searches/SKILL.md. The source also routes complex criteria to searches-advanced; that file still needs direct review.
+
+## Historical candidate map and read-only blocker
+Derek's Dec 22 mcp-2.0-tool-names.csv lists searches_query_mode_count and searches_query_mode_reference as read-only, but searches_query_mode_create and searches_query_mode_run as write. This suggests the inherited create/run sequence cannot be presented as a read-only flow or used as hidden bootstrap. Treat the flow as blocked pending live schema, annotations and side-effect verification and agreement on a compliant alternative. If a deliberately supported write workflow is later approved, disclose its effects and obtain confirmation; do not silently run it. The CSV is historical, not proof of the current contract.
+
+## Local implementation evidence (not a deployed contract)
+In ~/Workspace/clay-base at 315d51f470e080b74201573d62196fdd4b8fce76 (branch derekni/mcp/claude-legacy-chat-tools, Dec 22), the query-mode create operation takes a strict nonempty query and returns searchId and sourceType. It declares readOnlyHint:false and idempotentHint:false. Run takes searchId and an optional bounded positive integer limit, returns the next page while advancing the iterator, and declares the same hints. Count takes a query and returns totalCount, approximate and sourceType; reference accepts optional nonempty sections. Both declare readOnlyHint:true and idempotentHint:true.
+These are historical local-source observations, not live Gemini discovery or proof of deployed behavior. The inspected HTTP test mocks ChatGPT and tests create without a run call. Validate exact live tool names, schemas, annotations
+
+## Advanced-search adaptation candidates (not deployable)
+Observed in pinned searches-advanced/SKILL.md, not live Gemini: discover relevant grammar, rules and entity fields; do not invent fields, values or segment IDs. Workspace audience exclusion uses different scope from net-new search. Verify the supported ALL sentinel, entity pairing and dynamic segment resolution before use; ask the user to resolve ambiguous names.
+For a generic large search, offer concrete narrowing choices before create. If a requested criterion is unsupported, say so and offer a separately authorized bounded enrichment path; do not silently broaden or claim approximate results satisfy it. Search alone does not persist or enrich.
+Treat pagination as forward-only and non-idempotent unless live discovery proves otherwise. Bound pulls; check observed quota after each successful page. Pinned source says to ask before a planned pull that would leave less than 15% of the period limit, when periodQuota is present. Missing quota is unknown. Validate the threshold and accounting with Gemini before enabling this behavior.
+On quota or ambiguous transport failure, stop and preserve evidence; do not evade caps with a new search or automatically replay an ambiguous page. Source defines one narrow per-request-size exception and notes retries can reserve or charge again. Validate error envelope and safe recovery first. Never invent an upgrade URL. Routine enrichment or saving results is a separate operation requiring verified schema, budget, intent and authorization., visibility, scopes, side effects and quotas before replacing placeholders or shipping. Do not treat create or run as read-only or retry them blindly.
