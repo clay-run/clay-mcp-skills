@@ -1,6 +1,6 @@
 ---
-name: clay-gemini-entry
-description: Resolves the Clay workspace and coordinates multi-step requests. Use when the user asks to "which Clay workspace is connected" or "find prospects and plan outreach". Don't use for single-resource tasks covered by a specific Clay skill.
+name: clay-workspace-routing
+description: Resolves the Clay workspace and coordinates multi-step requests. Use for requests like "Which Clay workspace is connected?" or "Find prospects and plan outreach." Don't use for single-resource tasks covered by a specific Clay skill.
 ---
 
 # Plan work in Clay

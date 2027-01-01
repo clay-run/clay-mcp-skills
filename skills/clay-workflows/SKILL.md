@@ -16,7 +16,7 @@ description: Builds, tests, publishes and diagnoses Clay workflows. Use when the
 - Show planned changes and confirm the scope. Use `workflows_nodes_create` or `workflows_nodes_insert` with `workflowId` and `input`. For `workflows_nodes_update` include `nodeId` too. Preserve full incoming edge sets and all message fields when replacing configuration. Compare saved graph with the original.
 - Map outputs by stable identifiers. Check types, list cardinality, missing values and branch conditions. For provider waterfalls stop after a valid result and account for retries and fan-out. Never add audience writeback to an export-only request.
 - Treat trigger changes as potentially live. Inspect `workflows_triggers_get` with `triggerId` before `workflows_triggers_update` with `triggerId` and `input`. Confirm the source, schedule and impact on paused runs separately. Avoid automatic backfills.
-- For recovery inspect `workflows_snapshots_list` with `workflowId` and `workflows_snapshots_get` with `workflowId` and `snapshotId`. Confirm before `workflows_snapshots_restore` with both IDs. Recheck the draft. Restoring it does not roll back published behavior.
+- For recovery inspect `workflows_snapshots_list` with `workflowId` and `workflows_snapshots_get` with `workflowId` and `snapshotId`. Confirm before `workflows_snapshots_restore` with both IDs. Verify the restored editable graph. The published version remains unchanged.
 
 ## Validate and test
 

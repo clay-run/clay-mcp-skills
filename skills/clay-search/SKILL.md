@@ -5,6 +5,8 @@ description: Finds new people or companies and estimates prospect counts. Use wh
 
 # Find prospects
 
+For “show more,” reuse the prior `searchId` and check the last page and quotas in step 5 before requesting another page. If the prior search is unclear, ask which one to continue. Never create a replacement search to continue pagination.
+
 1. Confirm entity, geography, constraints, exclusions and requested count. For existing workspace data use clay-workspace-records. Call `searches_query_mode_reference` for supported fields and syntax. Build a people or companies select `query`. Surface unsupported criteria instead of dropping them.
 2. For sizing, call `searches_query_mode_count` with the same `query`. Report `totalCount` and whether `approximate` is true. Stop here for count-only requests.
 3. Explain that creating a search persists state and fetching pages consumes quota. Obtain explicit confirmation for the planned scope. Call `searches_query_mode_create` with `query` once. Save `searchId` and `sourceType`. If creation fails after persistence, avoid a duplicate by reporting uncertainty.

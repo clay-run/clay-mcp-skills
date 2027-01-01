@@ -17,7 +17,7 @@
     "enrichment"
   ],
   "skills": [
-    "./skills/clay-gemini-entry/SKILL.md",
+    "./skills/clay-workspace-routing/SKILL.md",
     "./skills/clay-search/SKILL.md",
     "./skills/clay-workspace-records/SKILL.md",
     "./skills/clay-record-mutations/SKILL.md",

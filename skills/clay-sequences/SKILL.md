@@ -5,12 +5,12 @@ description: Manages Clay outreach copy, delivery and analytics. Use when the us
 
 # Manage outreach
 
-Call `sequences_list` with `search` and page by `cursor`. Resolve the exact `campaignId`. Use it with `sequences_get` and `sequences_audience`. Check status, enrollment mode, audience, variants, lead fields and workflow publication warnings. Before sending or launching, verify senders with `sequences_options_sender_accounts` and limits with `sequences_usage`.
+For an existing sequence, call `sequences_list` with `search` and page by `cursor`. Resolve the exact `campaignId`. Use it with `sequences_get` and `sequences_audience`. Check status, enrollment mode, audience, variants, lead fields and workflow publication warnings. Before sending or launching, verify senders with `sequences_options_sender_accounts` and limits with `sequences_usage`.
 
 ## Edit and preview
 
 - Confirm objective, audience, verified claims, tone, timing, sender and opt-out requirements. Resolve available context through `sequences_context_resolve` with `campaignId`. Test missing personalization values and avoid unsupported claims.
-- For an authorized new draft use `sequences_create` with `name`. For edits pass `campaignId` and `input` to `sequences_update` for settings or `sequences_steps_edit` for steps. Set `input.leadBaseSegmentId` only in draft and with explicit audience approval. Preserve untouched steps and variants. Re-read saved copy.
+- For a new sequence, confirm creation and call `sequences_create` with `name`. Retrieve the saved campaign before editing. For edits pass `campaignId` and `input` to `sequences_update` for settings or `sequences_steps_edit` for steps. Set `input.leadBaseSegmentId` only when the campaign status is `draft` and the user explicitly approves the audience. Preserve untouched steps and variants. Re-read saved copy.
 - Call `sequences_variants_preview_sequence` with `campaignId`, `variantId` and optional `leadIndex`. Check `sequences_steps_spam_check` with both IDs. Preview approval does not authorize sending.
 
 ## Send and measure

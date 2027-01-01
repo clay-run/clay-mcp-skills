@@ -1,18 +1,18 @@
-# Clay for Gemini Enterprise
+# Clay MCP skills
 
-Use Clay through the Gemini Enterprise connector to find prospects, inspect workspace data and manage go-to-market operations. The [plugin manifest](.gemini-plugin/plugin.json) lists eleven standalone skills. All operations use remote MCP tools.
+Use the Clay MCP connector to find prospects, inspect workspace data and manage go-to-market operations. The [plugin manifest](.gemini-plugin/plugin.json) lists eleven standalone skills.
 
 ## Connect
 
-1. Ask your administrator to enable the Clay connector and plugin in Gemini Enterprise. The [server configuration](.mcp.json) uses the registered endpoint `https://api.clay.com/v3/mcp`.
-2. Sign in through the managed OAuth flow and select the intended Clay workspace. Clay MCP access requires the `public-endpoints:mcp` grant, workspace enablement and the `UseCliPlugin` ability. Individual tools also require their corresponding workspace permissions. Reading a resource does not grant edit, billing or launch permissions.
-3. Ask “Which Clay workspace is connected?” Check the returned workspace before acting. If the connector still lists only legacy tools, ask the administrator to check the MCP 2.0 rollout. The skills only use tools discovered in the current session.
+1. Enable the Clay connector in your MCP client. The [server configuration](.mcp.json) points to `https://api.clay.com/v3/mcp`.
+2. Sign in through OAuth and select the intended Clay workspace. Clay MCP access requires the `public-endpoints:mcp` grant, workspace enablement and the `UseCliPlugin` ability. Individual tools also require their corresponding workspace permissions.
+3. Ask “Which Clay workspace is connected?” Verify the workspace before acting. Use only tools exposed by the current connection.
 
 ## Try a workflow
 
 | Skill | Example request |
 | --- | --- |
-| [Workspace routing](skills/clay-gemini-entry/SKILL.md) | Which Clay workspace is connected, and where should I look for existing customers? |
+| [Workspace routing](skills/clay-workspace-routing/SKILL.md) | Which Clay workspace is connected, and where should I look for existing customers? |
 | [Prospecting](skills/clay-search/SKILL.md) | Estimate how many fintech companies in France have 50–200 employees. |
 | [Workspace records](skills/clay-workspace-records/SKILL.md) | Count our open deals by stage. |
 | [Record changes](skills/clay-record-mutations/SKILL.md) | Fill missing domains for these company IDs without creating records. |
@@ -24,10 +24,8 @@ Use Clay through the Gemini Enterprise connector to find prospects, inspect work
 | [Sequences](skills/clay-sequences/SKILL.md) | Preview the follow-up email without sending it. |
 | [Approvals and costs](skills/clay-approvals-cost/SKILL.md) | Explain what this pending approval would execute. |
 
-## Release checks
+## Tool permissions
 
-The tool tables reflect Clay MCP 2.0 at `clay-base@46a0c0d6d173`. They list execution requirements even when discovery marks inputs optional to support help requests. A write label means the operation lacks a read-only guarantee. Creating or advancing a prospect search changes state. Counting matches is read-only.
-
-Before catalog submission, compare authenticated Gemini discovery with these tables using a workspace with the intended permissions. Exercise reads first, then approved changes on synthetic records. Verify held actions, costs and partial failures. Submit a pinned repository revision and the separate evaluation dataset described in [Google’s partner guide](https://services.google.com/fh/files/misc/gemini-partner-plugin-best-practices-guide-v3.pdf).
+Each skill lists required inputs for execution. Clay supports help requests without those inputs, so discovery can mark them optional. A write label means the operation lacks a read-only guarantee. For example, counting prospects is read-only, while creating or advancing a search changes state.
 
 See the [changelog](CHANGELOG.md) and [MIT license](LICENSE.txt).
