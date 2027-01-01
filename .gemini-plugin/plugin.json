@@ -1,0 +1,33 @@
+{
+  "name": "clay-gtm",
+  "displayName": "Clay",
+  "version": "1.0.0",
+  "description": "Find prospects, inspect workspace data, and manage audiences, workflows and outreach in Clay.",
+  "author": {
+    "name": "Clay",
+    "url": "https://www.clay.com"
+  },
+  "repository": "https://github.com/clay-run/clay-gemini-plugin",
+  "homepage": "https://www.clay.com",
+  "license": "MIT",
+  "keywords": [
+    "clay",
+    "prospecting",
+    "sales",
+    "enrichment"
+  ],
+  "skills": [
+    "./skills/clay-gemini-entry/SKILL.md",
+    "./skills/clay-search/SKILL.md",
+    "./skills/clay-workspace-records/SKILL.md",
+    "./skills/clay-record-mutations/SKILL.md",
+    "./skills/clay-saved-audiences/SKILL.md",
+    "./skills/clay-tables/SKILL.md",
+    "./skills/clay-workflows/SKILL.md",
+    "./skills/clay-sequences/SKILL.md",
+    "./skills/clay-signals/SKILL.md",
+    "./skills/clay-routines/SKILL.md",
+    "./skills/clay-approvals-cost/SKILL.md"
+  ],
+  "mcpServers": "./.mcp.json"
+}
