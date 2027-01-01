@@ -5,8 +5,10 @@ Use the Clay MCP connector to find prospects, inspect workspace data and manage 
 ## Connect
 
 1. Enable the Clay connector in your MCP client. The [server configuration](.mcp.json) points to `https://api.clay.com/v3/mcp`.
-2. Sign in through OAuth and select the intended Clay workspace. Clay MCP access requires the `public-endpoints:mcp` grant, workspace enablement and the `UseCliPlugin` ability. Individual tools also require their corresponding workspace permissions.
-3. Ask “Which Clay workspace is connected?” Verify the workspace before acting. Use only tools exposed by the current connection.
+2. Sign in to Clay and select your workspace.
+3. Ask “Which Clay workspace is connected?” to confirm your selection.
+
+All workspace members can connect. Your workspace role determines which tools you can use.
 
 ## Try a workflow
 
