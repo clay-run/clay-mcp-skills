@@ -1,20 +1,31 @@
-# Clay Gemini MCP 2.0 skill drafts
+# Clay MCP skills
 
-**Draft only. Not deployable.** This repository contains provisional skill guidance, not a working or validated Gemini plugin. Tool names, schemas, scopes, side effects, approvals, costs and client behavior must be verified against the live Gemini/MCP surface before use.
+Use the Clay MCP connector to find prospects, inspect workspace data and manage go-to-market operations. The [plugin manifest](.gemini-plugin/plugin.json) lists eleven standalone skills.
 
-## Contents
+## Connect
 
-`drafts/` contains entry, search, workspace records, saved audiences, record mutations, approvals and cost, tables, workflows, sequences, signals and routines drafts. Bracketed operations are capability placeholders, not verified tool names. Some draft coverage notes reflect the point at which they were written and may be stale.
+1. Enable the Clay connector in your MCP client. The [server configuration](.mcp.json) points to `https://api.clay.com/v3/mcp`.
+2. Sign in through OAuth and select the intended Clay workspace. Clay MCP access requires the `public-endpoints:mcp` grant, workspace enablement and the `UseCliPlugin` ability. Individual tools also require their corresponding workspace permissions.
+3. Ask “Which Clay workspace is connected?” Verify the workspace before acting. Use only tools exposed by the current connection.
 
-The drafts adapt findings from `clay-run/agent-plugins` at `fe9cf1c` (v2.48.0). That source describes CLI behavior and some generic MCP guidance; it is not evidence that Gemini exposes identical contracts. Cross-skill and external references still require reconciliation.
+## Try a workflow
 
-## Work before release
+| Skill | Example request |
+| --- | --- |
+| [Workspace routing](skills/clay-workspace-routing/SKILL.md) | Which Clay workspace is connected, and where should I look for existing customers? |
+| [Prospecting](skills/clay-search/SKILL.md) | Estimate how many fintech companies in France have 50–200 employees. |
+| [Workspace records](skills/clay-workspace-records/SKILL.md) | Count our open deals by stage. |
+| [Record changes](skills/clay-record-mutations/SKILL.md) | Fill missing domains for these company IDs without creating records. |
+| [Saved audiences](skills/clay-saved-audiences/SKILL.md) | Show how excluding existing customers would change this segment. |
+| [Tables](skills/clay-tables/SKILL.md) | Why did this enrichment cell fail? |
+| [Workflows](skills/clay-workflows/SKILL.md) | Find the first failed step in this lead routing run. |
+| [Routines](skills/clay-routines/SKILL.md) | Check this bulk run and summarize failed items. |
+| [Signals](skills/clay-signals/SKILL.md) | Show job changes in this segment over the past week. |
+| [Sequences](skills/clay-sequences/SKILL.md) | Preview the follow-up email without sending it. |
+| [Approvals and costs](skills/clay-approvals-cost/SKILL.md) | Explain what this pending approval would execute. |
 
-1. Confirm Gemini extension packaging, connection, authentication and remote MCP 2.0 discovery in the target environment.
-2. Inventory actual tools and schemas, scopes, error behavior, pagination and effects. Map each draft operation to supported capabilities; explicitly mark gaps.
-3. Reconcile source dependencies and update the drafts, preserving distinctions between reads, configuration, paid previews, mutations, publishing and external effects.
-4. Run the golden cases in an authorized test workspace with synthetic data. Verify read behavior first, then separately authorized write, cost and lifecycle cases; capture evidence and cleanup.
-5. Validate plugin layout, instructions and end-to-end flows in Gemini. Do not claim readiness until tests pass and unresolved limitations are documented.
+## Tool permissions
 
-No tests have been run from these drafts. No release or public installation is implied by this repository.
+Check tool descriptions for required inputs. Discovery can mark them optional to support help requests. Treat calls without a read-only guarantee as writes. For example, counting prospects is read-only, while creating or advancing a search changes state.
 
+See the [changelog](CHANGELOG.md) and [MIT license](LICENSE.txt).
