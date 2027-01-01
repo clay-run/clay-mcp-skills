@@ -26,6 +26,6 @@ Use the Clay MCP connector to find prospects, inspect workspace data and manage 
 
 ## Tool permissions
 
-Each skill lists required inputs for execution. Clay supports help requests without those inputs, so discovery can mark them optional. A write label means the operation lacks a read-only guarantee. For example, counting prospects is read-only, while creating or advancing a search changes state.
+Check tool descriptions for required inputs. Discovery can mark them optional to support help requests. Treat calls without a read-only guarantee as writes. For example, counting prospects is read-only, while creating or advancing a search changes state.
 
 See the [changelog](CHANGELOG.md) and [MIT license](LICENSE.txt).
