@@ -5,6 +5,7 @@
   "description": "Find prospects, inspect workspace data, and manage audiences, workflows and outreach in Clay.",
   "author": {
     "name": "Clay",
+    "email": "support@clay.com",
     "url": "https://www.clay.com"
   },
   "repository": "https://github.com/clay-run/clay-gemini-plugin",
