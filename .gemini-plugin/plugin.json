@@ -1,5 +1,5 @@
 {
-  "name": "clay-gtm",
+  "name": "clay-mcp",
   "displayName": "Clay",
   "version": "1.0.0",
   "description": "Find prospects, inspect workspace data, and manage audiences, workflows and outreach in Clay.",
@@ -8,7 +8,7 @@
     "email": "support@clay.com",
     "url": "https://www.clay.com"
   },
-  "repository": "https://github.com/clay-run/clay-gemini-plugin",
+  "repository": "https://github.com/clay-run/clay-mcp-skills",
   "homepage": "https://www.clay.com",
   "license": "MIT",
   "keywords": [
